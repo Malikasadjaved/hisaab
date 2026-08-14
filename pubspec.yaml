@@ -1,0 +1,33 @@
+name: hisaab
+description: "Hisaab — Pakistan's committee, finally on the record."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  supabase_flutter: ^2.16.0
+  url_launcher: ^6.3.1
+  share_plus: ^13.2.0
+  shared_preferences: ^2.5.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  fonts:
+    # Variable font: the weight axis is driven with FontVariation in AppText.
+    - family: Mulish
+      fonts:
+        - asset: assets/fonts/Mulish.ttf
+    - family: NotoNastaliqUrdu
+      fonts:
+        - asset: assets/fonts/NotoNastaliqUrdu.ttf
