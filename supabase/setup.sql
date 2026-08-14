@@ -194,6 +194,56 @@ begin
   return v_id;
 end; $$;
 
+-- Creating the profile from the CLIENT is a race: auth.signUp() returns a
+-- session immediately, the app navigates to the dashboard, and the dashboard
+-- queries for a profile row that the follow-up RPC has not written yet.
+-- This trigger makes the profile exist the instant the auth user does, so no
+-- client-side ordering can break it. The phone is recovered from the synthetic
+-- email (03001234567@hisaab.pk), the name/city from signUp metadata.
+create or replace function public.handle_new_auth_user()
+returns trigger
+language plpgsql security definer set search_path = public as $$
+declare v_phone text; v_name text; v_city text; v_existing uuid;
+begin
+  v_phone := split_part(new.email, '@', 1);
+  if v_phone !~ '^03[0-9]{9}$' then
+    return new;                       -- not one of our phone identities
+  end if;
+
+  v_name := nullif(trim(coalesce(new.raw_user_meta_data ->> 'name', '')), '');
+  v_city := nullif(trim(coalesce(new.raw_user_meta_data ->> 'city', '')), '');
+
+  select id into v_existing from profiles where phone = v_phone;
+
+  if v_existing is not null then
+    -- ghost profile the organizer created earlier: claim it, keep the history
+    update profiles
+       set auth_id = new.id,
+           name    = coalesce(v_name, name),
+           city    = coalesce(v_city, city)
+     where id = v_existing and auth_id is null;
+
+    insert into audit_events(committee_id, actor_id, type, detail)
+    select m.committee_id, v_existing, 'member_activated',
+           coalesce(v_name, (select name from profiles where id = v_existing))
+    from memberships m where m.user_id = v_existing;
+  else
+    insert into profiles(auth_id, name, phone, city)
+    values (new.id, coalesce(v_name, v_phone), v_phone, v_city);
+  end if;
+
+  return new;
+exception when others then
+  -- never block account creation because of profile bookkeeping;
+  -- register_profile_logged() still repairs it on the next call
+  return new;
+end; $$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_auth_user();
+
 create or replace function public.create_committee(
   p_name text, p_amount int, p_members int, p_start_month text
 ) returns uuid

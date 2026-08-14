@@ -36,7 +36,9 @@ class _HomeShellState extends State<HomeShell> {
 
   Future<void> _loadProfile() async {
     try {
-      final p = await HisaabRepository.instance.myProfile();
+      // Retries because this screen can mount the instant a signUp session
+      // lands, a moment before the profile row is readable.
+      final p = await HisaabRepository.instance.myProfile(retries: 4);
       if (mounted) setState(() => _profile = p);
     } catch (e) {
       if (mounted) setState(() => _error = t('error_generic'));

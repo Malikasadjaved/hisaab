@@ -40,10 +40,20 @@ class HisaabRepository {
     final normalised = PhoneUtils.normalise(phone);
     if (normalised == null) throw HisaabException('invalid_phone');
 
+    final cleanCity =
+        (city == null || city.trim().isEmpty) ? null : city.trim();
+
     try {
+      // The name/city ride along as metadata so the on_auth_user_created
+      // trigger can build the profile in the same transaction as the auth
+      // user — the app never has to win a race against its own navigation.
       final res = await _db.auth.signUp(
         email: PhoneUtils.toEmail(normalised),
         password: password,
+        data: {
+          'name': name.trim(),
+          'city': ?cleanCity,
+        },
       );
       if (res.session == null) {
         // Happens when "Confirm email" is still ON in the Supabase dashboard.
@@ -58,15 +68,20 @@ class HisaabRepository {
       throw HisaabException('error_generic', e.message);
     }
 
-    // Claims a ghost profile if an organizer already added this number, and
-    // records "they are on the app now" into each committee they belong to.
-    await _db.rpc('register_profile_logged', params: {
-      'p_name': name.trim(),
-      'p_phone': normalised,
-      'p_city': (city == null || city.trim().isEmpty) ? null : city.trim(),
-    });
+    // Repair path only: if the trigger is missing or bailed out, this creates
+    // or claims the profile. It is idempotent and must never fail the signup,
+    // because myProfile() below is what actually decides success.
+    try {
+      await _db.rpc('register_profile_logged', params: {
+        'p_name': name.trim(),
+        'p_phone': normalised,
+        'p_city': cleanCity,
+      });
+    } catch (_) {
+      // ignored on purpose — see above
+    }
 
-    return await myProfile();
+    return await myProfile(retries: 4);
   }
 
   Future<Profile> signIn({
@@ -92,11 +107,22 @@ class HisaabRepository {
     await _db.auth.signOut();
   }
 
-  Future<Profile> myProfile() async {
+  /// [retries] covers the brief window just after signUp where the auth user
+  /// exists but its profile row has not landed yet. Zero for plain logins,
+  /// where a missing row is a genuine error rather than a timing artefact.
+  Future<Profile> myProfile({int retries = 0}) async {
     final uid = _db.auth.currentUser?.id;
     if (uid == null) throw HisaabException('wrong_login');
-    final row =
-        await _db.from('profiles').select().eq('auth_id', uid).maybeSingle();
+
+    Map<String, dynamic>? row;
+    for (var attempt = 0; attempt <= retries; attempt++) {
+      row = await _db.from('profiles').select().eq('auth_id', uid).maybeSingle();
+      if (row != null) break;
+      if (attempt < retries) {
+        await Future<void>.delayed(Duration(milliseconds: 250 * (attempt + 1)));
+      }
+    }
+
     if (row == null) throw HisaabException('error_generic', 'no profile row');
     _cachedProfile = Profile.fromMap(row);
     return _cachedProfile!;
