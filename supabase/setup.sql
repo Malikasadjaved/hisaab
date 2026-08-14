@@ -466,13 +466,20 @@ end; $$;
 --              confirmed_at for members with no app, whom the organizer
 --              records directly.
 --   score    = 100 * on_time / total_due,  minus 15 per currently overdue due
+--
+--   Only instalments that are actually DUE (or already confirmed) count in
+--   the denominator. A future instalment is not a debt you have failed to
+--   pay — without this, a brand-new member with one not-yet-due instalment
+--   would read 0 / "at risk" instead of "building history".
 -- ---------------------------------------------------------------------
 create or replace function public.baari_score(p_user uuid)
 returns json
 language plpgsql security definer stable set search_path = public as $$
 declare v_total int; v_conf int; v_ontime int; v_late int; v_score int;
 begin
-  select count(*) into v_total  from payments where user_id = p_user;
+  select count(*) into v_total  from payments
+    where user_id = p_user
+      and (status = 'confirmed' or due_date < current_date);
   select count(*) into v_conf   from payments where user_id = p_user and status = 'confirmed';
   select count(*) into v_ontime from payments
     where user_id = p_user and status = 'confirmed'
