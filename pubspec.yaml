@@ -23,6 +23,10 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
+  assets:
+    - assets/images/
+
+
   fonts:
     # Variable font: the weight axis is driven with FontVariation in AppText.
     - family: Mulish

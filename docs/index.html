@@ -7,351 +7,497 @@
 <meta name="description" content="Hisaab digitises the Pakistani committee (ROSCA) and turns invisible savings discipline into a portable credit record for 115 million unbanked adults.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --primary:#6130A9; --primary-dark:#4B2385; --primary-soft:#EDE4FB;
-    --secondary:#282828; --light:#F2EEFF; --text:#797979; --white:#fff;
-    --support:#FAE20B; --paid:#16A34A; --late:#DC2626;
-    --radius:16px; --maxw:1080px;
+    /* neutrals */
+    --ink:#16181D;
+    --ink-2:#3D434E;
+    --ink-3:#6B7280;
+    --line:#E6E3DD;
+    --line-2:#D2CEC6;
+    --paper:#FCFBF9;
+    --paper-2:#FFFFFF;
+
+    /* brand + accents — each accent has a solid and a wash */
+    --violet:#5B2BA6;   --violet-wash:#F2EDFB;  --violet-line:#DCCEF3;
+    --teal:#0E7C7B;     --teal-wash:#E7F4F3;    --teal-line:#BFE0DE;
+    --amber:#A96A00;    --amber-wash:#FBF2E3;   --amber-line:#EDD9B4;
+    --rose:#A81E4D;     --rose-wash:#FBEDF1;    --rose-line:#EFCBD7;
+    --indigo:#2F4B9B;   --indigo-wash:#EDF1FB;  --indigo-line:#C9D5F1;
+    --green:#166534;    --green-wash:#EAF3EC;   --green-line:#BFDCC7;
+
+    --maxw:1120px;
+    --gut:24px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{
-    font-family:'Mulish',system-ui,-apple-system,sans-serif;
-    background:var(--light); color:var(--secondary);
-    line-height:1.6; -webkit-font-smoothing:antialiased;
+    font-family:'Inter',system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--paper); color:var(--ink);
+    font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
   }
-  .urdu{font-family:'Noto Nastaliq Urdu',serif;line-height:2.2}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
-  a{color:var(--primary);text-decoration:none}
+  .urdu{font-family:'Noto Nastaliq Urdu',serif;line-height:2.1}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+  a{color:var(--violet)}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  strong,b{font-weight:600}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:var(--violet-wash);color:var(--violet);padding:1px 6px;border-radius:3px}
+  a{text-decoration:none}
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    border-bottom:1px solid var(--line);
+    background:rgba(252,251,249,.9);
+    backdrop-filter:saturate(180%) blur(8px);
+    position:sticky;top:0;z-index:40;
+  }
+  .masthead .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
+  .logo{display:flex;align-items:center;gap:11px}
+  .logo .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:linear-gradient(135deg,var(--violet),var(--teal));flex:none;
+  }
+  .logo .name{font-family:'Source Serif 4',Georgia,serif;font-size:21px;font-weight:700;letter-spacing:-.2px}
+  .logo .ur{font-size:15px;color:var(--ink-3)}
+  .nav{display:flex;align-items:center;gap:26px}
+  .nav a{font-size:14px;font-weight:500;color:var(--ink-2)}
+  .nav a:hover{color:var(--violet);text-decoration:none}
+  .nav .nav-cta{
+    color:#fff;background:var(--violet);padding:8px 16px;border-radius:5px;font-weight:600;
+  }
+  .nav .nav-cta:hover{background:#47207F;color:#fff}
+  @media (max-width:900px){ .nav a.hide-sm{display:none} }
+
+  /* ---------- type system ---------- */
+  .eyebrow{
+    font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    margin-bottom:14px;display:flex;align-items:center;gap:12px;color:var(--violet);
+  }
+  .eyebrow::before{content:'';width:22px;height:2px;background:currentColor;flex:none;border-radius:2px}
+  .eyebrow.t{color:var(--teal)} .eyebrow.a{color:var(--amber)}
+  .eyebrow.r{color:var(--rose)} .eyebrow.i{color:var(--indigo)}
+  h1.display{
+    font-family:'Source Serif 4',Georgia,serif;
+    font-size:clamp(34px,5.2vw,54px);font-weight:600;line-height:1.1;
+    letter-spacing:-.022em;max-width:19ch;
+  }
+  h1.display em{font-style:normal;color:var(--violet)}
+  h2.sec{
+    font-family:'Source Serif 4',Georgia,serif;
+    font-size:clamp(24px,3.4vw,33px);font-weight:600;line-height:1.2;
+    letter-spacing:-.018em;margin-bottom:12px;max-width:26ch;
+  }
+  h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+  .lede{font-size:clamp(16.5px,1.7vw,18.5px);color:var(--ink-2);max-width:62ch;line-height:1.62}
+  .sec-lede{color:var(--ink-2);font-size:16.5px;max-width:66ch;margin-bottom:34px}
+  section{padding:72px 0}
+  .tint-violet{background:var(--violet-wash);border-block:1px solid var(--violet-line)}
+  .tint-indigo{background:var(--indigo-wash);border-block:1px solid var(--indigo-line)}
+  .rule{border-top:1px solid var(--line)}
 
   /* ---------- hero ---------- */
   .hero{
-    background:linear-gradient(140deg,#7A44C7 0%,var(--primary) 55%,var(--primary-dark) 100%);
-    color:#fff;padding:52px 0 64px;position:relative;overflow:hidden;
+    padding:78px 0 66px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(90ch 46ch at 12% -6%, #F3EDFC 0%, rgba(243,237,252,0) 62%),
+      radial-gradient(70ch 40ch at 98% 8%, #E7F4F3 0%, rgba(231,244,243,0) 60%);
+    border-bottom:1px solid var(--line);
   }
-  .hero::after{
-    content:'';position:absolute;right:-90px;top:-90px;width:320px;height:320px;
-    border-radius:50%;background:rgba(255,255,255,.07);
+  .hero .grid-hero{display:grid;grid-template-columns:1.35fr .95fr;gap:56px;align-items:start;position:relative}
+  @media (max-width:900px){ .hero{padding:52px 0 48px} .hero .grid-hero{grid-template-columns:1fr;gap:38px} }
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;
+    letter-spacing:.13em;text-transform:uppercase;color:var(--violet);
+    background:#fff;border:1px solid var(--violet-line);border-radius:99px;padding:6px 14px;margin-bottom:22px;
   }
-  .brand{display:flex;align-items:center;gap:14px;margin-bottom:34px}
-  .mark{
-    width:52px;height:52px;border-radius:15px;background:rgba(255,255,255,.16);
-    display:grid;place-items:center;font-size:26px;flex:none;
-    border:1px solid rgba(255,255,255,.25);
+  .kicker::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal)}
+  .hero .lede{margin-top:20px}
+  .pull{
+    margin-top:28px;padding:2px 0 2px 20px;border-left:3px solid var(--teal);
+    font-family:'Source Serif 4',Georgia,serif;font-size:18px;font-style:italic;
+    color:var(--ink);max-width:52ch;line-height:1.5;
   }
-  .brand h1{font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
-  .brand .ur{font-size:19px;opacity:.85}
-  h2.head{font-size:clamp(28px,5vw,46px);font-weight:800;letter-spacing:-1px;line-height:1.15;max-width:16ch}
-  .lede{margin-top:16px;font-size:clamp(16px,2.2vw,19px);opacity:.93;max-width:56ch}
-  .quote{
-    margin-top:22px;padding:14px 18px;border-inline-start:3px solid var(--support);
-    background:rgba(255,255,255,.1);border-radius:0 10px 10px 0;
-    font-size:15px;font-style:italic;max-width:60ch;
-  }
-  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
   .btn{
-    display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:12px;
-    font-weight:700;font-size:15px;transition:transform .15s,box-shadow .15s;border:0;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:5px;
+    font-size:14.5px;font-weight:600;border:1px solid transparent;cursor:pointer;
+    transition:background .15s,color .15s,border-color .15s;font-family:inherit;
   }
-  .btn:hover{transform:translateY(-2px)}
-  .btn-primary{background:var(--support);color:#282828;box-shadow:0 8px 22px rgba(250,226,11,.3)}
-  .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .btn:hover{text-decoration:none}
+  .btn-solid{background:var(--violet);color:#fff}
+  .btn-solid:hover{background:#47207F}
+  .btn-outline{background:#fff;color:var(--ink);border-color:var(--line-2)}
+  .btn-outline:hover{border-color:var(--violet);color:var(--violet)}
 
-  /* ---------- judges panel ---------- */
-  .judges{margin:-38px auto 0;position:relative;z-index:3}
+  /* hero facts rail */
+  .facts{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .fact{padding:20px 22px;border-bottom:1px solid var(--line);border-left:3px solid transparent}
+  .fact:last-child{border-bottom:0}
+  .fact.v{border-left-color:var(--violet)}
+  .fact.t{border-left-color:var(--teal)}
+  .fact.r{border-left-color:var(--rose)}
+  .fact .n{
+    font-family:'Source Serif 4',Georgia,serif;font-size:30px;font-weight:600;
+    letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;
+  }
+  .fact.v .n{color:var(--violet)} .fact.t .n{color:var(--teal)} .fact.r .n{color:var(--rose)}
+  .fact .l{font-size:13.5px;color:var(--ink-3);margin-top:5px;line-height:1.5}
+
+  /* ---------- credentials panel ---------- */
   .panel{
-    background:var(--white);border-radius:20px;padding:28px;
-    box-shadow:0 18px 50px rgba(97,48,169,.16);border:2px solid var(--support);
+    background:#fff;border:1px solid var(--violet-line);border-radius:8px;padding:30px 32px;
+    border-top:3px solid var(--violet);
   }
-  .tag{
-    display:inline-flex;align-items:center;gap:7px;background:var(--support);
-    color:#282828;font-weight:800;font-size:12px;letter-spacing:.6px;
-    text-transform:uppercase;padding:6px 13px;border-radius:30px;margin-bottom:16px;
+  .label-sm{
+    display:inline-block;font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--violet);background:var(--violet-wash);border-radius:99px;padding:5px 12px;margin-bottom:16px;
   }
-  .panel h3{font-size:22px;font-weight:800;margin-bottom:6px}
-  .panel p.sub{color:var(--text);font-size:15px;margin-bottom:22px}
-  .creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:26px}
   .cred{
-    background:var(--light);border:1px solid var(--primary-soft);border-radius:13px;padding:15px 17px;
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:16px 18px;background:var(--violet-wash);border:1px solid var(--violet-line);border-radius:7px;
   }
-  .cred .k{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--text);font-weight:700}
-  .cred .v{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+  .cred .k{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3);font-weight:600}
+  .cred .v{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:19px;font-weight:600;letter-spacing:.02em;margin-top:3px;color:var(--ink);
+  }
   .copy{
-    background:var(--primary);color:#fff;border:0;border-radius:9px;padding:9px 13px;
-    font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;
+    background:var(--violet);color:#fff;border:1px solid var(--violet);border-radius:5px;
+    padding:8px 15px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;
+    transition:background .15s,border-color .15s;
   }
-  .copy:hover{background:var(--primary-dark)}
-  .copy.done{background:var(--paid)}
+  .copy:hover{background:#47207F;border-color:#47207F}
+  .copy.done{background:var(--green);border-color:var(--green)}
   .note{
-    margin-top:18px;padding:13px 16px;background:var(--primary-soft);
-    border-radius:11px;font-size:14px;color:#4B2385;
+    margin-top:22px;padding:16px 18px;background:var(--teal-wash);border:1px solid var(--teal-line);
+    border-radius:7px;font-size:14.5px;color:#1C4E4D;max-width:none;
   }
+  .note a{color:var(--teal)}
 
-  /* ---------- sections ---------- */
-  section{padding:60px 0}
-  .eyebrow{
-    color:var(--primary);font-weight:800;font-size:12px;letter-spacing:1.4px;
-    text-transform:uppercase;margin-bottom:10px;
-  }
-  h3.sec{font-size:clamp(23px,3.6vw,32px);font-weight:800;letter-spacing:-.5px;margin-bottom:12px}
-  .sec-lede{color:var(--text);font-size:16px;max-width:64ch;margin-bottom:32px}
-
-  /* steps */
-  .steps{display:grid;gap:14px;counter-reset:s}
-  .step{
-    background:var(--white);border-radius:14px;padding:20px 22px;display:flex;gap:17px;
-    align-items:flex-start;box-shadow:0 3px 14px rgba(97,48,169,.06);
-  }
-  .step::before{
-    counter-increment:s;content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;
-    background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;
-  }
-  .step h4{font-size:16px;font-weight:700;margin-bottom:3px}
-  .step p{font-size:14.5px;color:var(--text)}
-  .step .say{
-    display:block;margin-top:8px;padding-inline-start:12px;border-inline-start:2px solid var(--support);
-    font-style:italic;color:#5a4a7a;font-size:14px;
-  }
-
-  /* stat band */
-  .statband{
-    background:var(--secondary);color:#fff;border-radius:var(--radius);
-    padding:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:26px;
-  }
-  .stat .n{font-size:34px;font-weight:800;color:var(--support);line-height:1.1}
-  .stat .l{font-size:13.5px;opacity:.8;margin-top:6px}
-
-  /* feature cards */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:16px}
-  .card{
-    background:var(--white);border-radius:14px;padding:23px;
-    box-shadow:0 3px 14px rgba(97,48,169,.06);border-top:3px solid var(--primary);
-  }
-  .card .ic{font-size:24px;margin-bottom:11px;display:block}
-  .card h4{font-size:16.5px;font-weight:700;margin-bottom:7px}
-  .card p{font-size:14.5px;color:var(--text)}
-
-  /* download */
-  .dl{
-    background:var(--white);border-radius:var(--radius);padding:30px;
-    box-shadow:0 3px 18px rgba(97,48,169,.08);
-  }
-  .dl-row{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
-  .dl h4{font-size:19px;font-weight:800;margin-bottom:5px}
-  .dl p{font-size:14.5px;color:var(--text)}
-  .btn-dl{background:var(--primary);color:#fff;box-shadow:0 8px 22px rgba(97,48,169,.28)}
-  .warn{
-    margin-top:18px;padding:13px 16px;background:#FFF8E1;border:1px solid #FAE20B;
-    border-radius:11px;font-size:14px;color:#6b5800;
-  }
-
-  /* limits */
-  .limits{display:grid;gap:11px}
-  .limit{
-    background:var(--white);border-radius:12px;padding:16px 19px;
-    border-inline-start:3px solid var(--late);font-size:14.5px;
-  }
-  .limit b{color:var(--secondary)}
-  .limit span{color:var(--text)}
-
-  /* gallery */
+  /* ---------- gallery ---------- */
   .gal-scroll{
-    display:flex;gap:16px;overflow-x:auto;padding:6px 4px 18px;scroll-snap-type:x mandatory;
+    display:flex;gap:22px;overflow-x:auto;padding:4px 2px 22px;scroll-snap-type:x mandatory;
     -webkit-overflow-scrolling:touch;
   }
-  .gal-scroll::-webkit-scrollbar{height:7px}
-  .gal-scroll::-webkit-scrollbar-thumb{background:var(--primary-soft);border-radius:20px}
-  .gal-item{flex:0 0 auto;width:200px;scroll-snap-align:start}
+  .gal-scroll::-webkit-scrollbar{height:6px}
+  .gal-scroll::-webkit-scrollbar-track{background:var(--line);border-radius:20px}
+  .gal-scroll::-webkit-scrollbar-thumb{background:var(--violet-line);border-radius:20px}
+  .gal-item{flex:0 0 auto;width:206px;scroll-snap-align:start}
   .gal-frame{
-    border-radius:20px;overflow:hidden;border:6px solid var(--secondary);
-    box-shadow:0 10px 30px rgba(97,48,169,.18);background:#000;aspect-ratio:390/844;
+    border-radius:12px;overflow:hidden;border:1px solid var(--line-2);
+    background:#fff;aspect-ratio:390/844;
   }
   .gal-frame img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;cursor:zoom-in}
-  .gal-cap{margin-top:10px;font-size:13.5px;font-weight:700;text-align:center}
-  .gal-cap span{display:block;font-weight:400;color:var(--text);font-size:12px;margin-top:2px}
-  .gal-hint{font-size:13px;color:var(--text);margin:-24px 0 20px;text-align:center}
-
+  .gal-cap{margin-top:12px;font-size:13.5px;font-weight:600;letter-spacing:-.005em}
+  .gal-cap .idx{color:var(--violet);font-variant-numeric:tabular-nums;font-weight:600}
+  .gal-cap span{display:block;font-weight:400;color:var(--ink-3);font-size:12.5px;margin-top:2px;line-height:1.45}
   .lightbox{
-    display:none;position:fixed;inset:0;background:rgba(20,10,35,.88);z-index:50;
-    align-items:center;justify-content:center;padding:26px;cursor:zoom-out;
+    display:none;position:fixed;inset:0;background:rgba(22,18,32,.9);z-index:60;
+    align-items:center;justify-content:center;padding:28px;cursor:zoom-out;
   }
   .lightbox.open{display:flex}
-  .lightbox img{max-height:92vh;max-width:92vw;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .lightbox img{max-height:92vh;max-width:92vw;border-radius:10px}
 
-  footer{background:var(--secondary);color:#fff;padding:40px 0;margin-top:20px}
-  .flinks{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px}
-  .flinks a{color:var(--support);font-weight:600;font-size:14.5px}
-  footer p{opacity:.72;font-size:14px}
+  /* colour key under the gallery */
+  .key{display:flex;flex-wrap:wrap;gap:20px;margin-top:6px;font-size:13.5px;color:var(--ink-2)}
+  .key i{display:inline-flex;align-items:center;gap:8px;font-style:normal}
+  .key i::before{content:'';width:10px;height:10px;border-radius:3px}
+  .key .k-ok::before{background:var(--green)}
+  .key .k-claim::before{background:#D9A21B}
+  .key .k-late::before{background:#C6284F}
+
+  /* ---------- walkthrough ---------- */
+  .steps{display:grid;gap:12px}
+  .step{
+    display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:start;
+    background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px 22px;
+  }
+  .step .no{
+    width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+    font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;
+    background:var(--violet-wash);color:var(--violet);
+  }
+  .step:nth-child(2) .no{background:var(--teal-wash);color:var(--teal)}
+  .step:nth-child(3) .no{background:var(--indigo-wash);color:var(--indigo)}
+  .step:nth-child(4) .no{background:var(--amber-wash);color:var(--amber)}
+  .step:nth-child(5) .no{background:var(--green-wash);color:var(--green)}
+  .step:nth-child(6) .no{background:var(--rose-wash);color:var(--rose)}
+  .step h3{margin-bottom:4px}
+  .step p{font-size:15px;color:var(--ink-2);max-width:70ch}
+  .step .say{
+    display:block;margin-top:12px;padding-left:16px;border-left:2px solid var(--violet-line);
+    font-family:'Source Serif 4',Georgia,serif;font-style:italic;color:var(--ink);
+    font-size:15.5px;line-height:1.5;max-width:60ch;
+  }
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px;
+    border-top:3px solid var(--c,var(--violet));
+  }
+  .card .num{
+    display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;
+    font-size:11.5px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums;
+    color:var(--c,var(--violet));background:var(--cw,var(--violet-wash));margin-bottom:14px;
+  }
+  .card h3{margin-bottom:7px}
+  .card p{font-size:14.5px;color:var(--ink-2)}
+  .c-violet{--c:var(--violet);--cw:var(--violet-wash)}
+  .c-teal{--c:var(--teal);--cw:var(--teal-wash)}
+  .c-amber{--c:var(--amber);--cw:var(--amber-wash)}
+  .c-rose{--c:var(--rose);--cw:var(--rose-wash)}
+  .c-indigo{--c:var(--indigo);--cw:var(--indigo-wash)}
+  .c-green{--c:var(--green);--cw:var(--green-wash)}
+
+  /* ---------- download ---------- */
+  .dl{border:1px solid var(--line);border-radius:8px;background:#fff;padding:30px 32px}
+  .dl-row{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
+  .dl h3{font-size:19px;font-family:'Source Serif 4',Georgia,serif;font-weight:600;margin-bottom:4px}
+  .dl .meta{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .advisory{
+    margin-top:24px;padding:16px 18px;background:var(--amber-wash);border:1px solid var(--amber-line);
+    border-radius:7px;font-size:14px;color:#6A4506;line-height:1.6;
+  }
+  .advisory strong{color:var(--amber)}
+
+  /* ---------- limits ---------- */
+  .limits{display:grid;gap:12px}
+  .limit{
+    display:grid;grid-template-columns:minmax(230px,.9fr) 2fr;gap:24px;
+    background:#fff;border:1px solid var(--line);border-left:3px solid var(--rose);
+    border-radius:8px;padding:18px 22px;
+  }
+  @media (max-width:760px){ .limit{grid-template-columns:1fr;gap:6px} }
+  .limit b{font-weight:600;font-size:15.5px}
+  .limit span{color:var(--ink-2);font-size:15px}
+
+  /* ---------- footer ---------- */
+  footer{background:#1A1626;color:#E9E6F0;padding:56px 0 40px}
+  footer .frow{display:flex;flex-wrap:wrap;gap:34px;justify-content:space-between;align-items:flex-start}
+  footer .name{font-family:'Source Serif 4',Georgia,serif;font-size:22px;font-weight:600;color:#fff}
+  footer .ur{font-size:15px;color:#B9AFD4;margin-top:4px}
+  footer p{color:#A79FC0;font-size:14px;max-width:46ch;margin-top:14px}
+  .flinks{display:grid;gap:9px}
+  .flinks a{color:#D9D3EA;font-size:14.5px}
+  .flinks a:hover{color:#fff}
+  .colophon{
+    margin-top:40px;padding-top:20px;border-top:1px solid #322B45;
+    font-size:13px;color:#8F87A8;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
+  }
+  .stripe{height:4px;display:flex}
+  .stripe i{flex:1}
 
   @media (max-width:640px){
-    .hero{padding:36px 0 56px}
-    section{padding:44px 0}
-    .panel{padding:22px}
-    .cred{flex-direction:row}
+    :root{--gut:18px}
+    section{padding:52px 0}
+    .panel,.dl{padding:24px 20px}
+    .step{grid-template-columns:36px 1fr;gap:14px;padding:18px}
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
+<header class="masthead">
   <div class="wrap">
-    <div class="brand">
-      <div class="mark">🌙</div>
-      <div>
-        <h1>Hisaab</h1>
-        <div class="ur urdu">حساب</div>
-      </div>
+    <div class="logo">
+      <span class="dot"></span>
+      <span class="name">Hisaab</span>
+      <span class="ur urdu">حساب</span>
     </div>
-
-    <h2 class="head">Pakistan's committee, finally on the record.</h2>
-    <p class="lede">
-      Tens of millions of Pakistani families already save through a <strong>committee</strong> —
-      everyone pays a fixed amount each month, and each member takes the whole pot in turn.
-      Hisaab gives that habit a ledger, and turns it into the credit history the bank never gave them.
-    </p>
-    <div class="quote">
-      “We didn't invent a behaviour. We gave 40 million people's existing habit a ledger.”
-    </div>
-
-    <div class="cta">
-      <a class="btn btn-primary" href="app/">▶ Open the live app</a>
-      <a class="btn btn-ghost" href="#gal">🖼 See screenshots</a>
-      <a class="btn btn-ghost" href="#download">⬇ Download the APK</a>
-      <a class="btn btn-ghost" href="https://github.com/Malikasadjaved/hisaab">◆ Source code</a>
-    </div>
+    <nav class="nav">
+      <a class="hide-sm" href="#credentials">Demo access</a>
+      <a class="hide-sm" href="#screens">Screens</a>
+      <a class="hide-sm" href="#walkthrough">Walkthrough</a>
+      <a class="hide-sm" href="#download">Download</a>
+      <a class="nav-cta" href="app/">Open the app</a>
+    </nav>
   </div>
 </header>
 
-<!-- ---------------- JUDGES ---------------- -->
-<div class="wrap judges">
-  <div class="panel" id="judges">
-    <span class="tag">⚖ For judges — start here</span>
-    <h3>Sign in as Ayesha — she runs a committee</h3>
-    <p class="sub">
-      A real running committee: 6 members, Rs 10,000/month, five months of history,
-      a full audit trail — and one member late this month, so the alerts, the red ledger
-      cell and the WhatsApp reminder all have something to show. Nothing to set up.
-    </p>
-
-    <div class="creds">
-      <div class="cred">
-        <div>
-          <div class="k">Phone number</div>
-          <div class="v" id="ph">03211234567</div>
-        </div>
-        <button class="copy" data-copy="03211234567">Copy</button>
-      </div>
-      <div class="cred">
-        <div>
-          <div class="k">Password</div>
-          <div class="v" id="pw">baari12345</div>
-        </div>
-        <button class="copy" data-copy="baari12345">Copy</button>
+<!-- ---------------- HERO ---------------- -->
+<div class="hero">
+  <div class="wrap grid-hero">
+    <div>
+      <span class="kicker">Financial inclusion · Pakistan</span>
+      <h1 class="display">Pakistan's committee, finally <em>on the record</em>.</h1>
+      <p class="lede">
+        Tens of millions of Pakistani families already save through a <strong>committee</strong> —
+        everyone pays a fixed amount each month, and each member takes the whole pot in turn.
+        Hisaab gives that habit a ledger, and turns it into the credit history the bank never gave them.
+      </p>
+      <blockquote class="pull">
+        “We didn't invent a behaviour. We gave 40 million people's existing habit a ledger.”
+      </blockquote>
+      <div class="actions">
+        <a class="btn btn-solid" href="app/">Open the live app</a>
+        <a class="btn btn-outline" href="#credentials">Demo credentials</a>
+        <a class="btn btn-outline" href="#download">Download APK</a>
+        <a class="btn btn-outline" href="https://github.com/Malikasadjaved/hisaab">Source code</a>
       </div>
     </div>
 
-    <div class="note">
-      <strong>The app opens in Urdu</strong> — it's built for people who read Urdu more comfortably
-      than English. Tap <strong>EN</strong> at the top-right of the login screen to switch.
-      You can also just sign up with any Pakistani number (<code>03XXXXXXXXX</code>) — there's no OTP.
+    <div class="facts">
+      <div class="fact v">
+        <div class="n">115 million</div>
+        <div class="l">Pakistani adults with no bank account — the third largest unbanked population on earth</div>
+      </div>
+      <div class="fact t">
+        <div class="n">Over 50%</div>
+        <div class="l">of them are women</div>
+      </div>
+      <div class="fact r">
+        <div class="n">Zero</div>
+        <div class="l">credit history built by years of flawless committee payments</div>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- ---------------- GALLERY ---------------- -->
-<section style="padding-bottom:8px">
+<!-- ---------------- CREDENTIALS ---------------- -->
+<section id="credentials" style="padding-bottom:0">
   <div class="wrap">
-    <div class="eyebrow">See it working</div>
-    <h3 class="sec">Every screen, from login to the score</h3>
-    <p class="gal-hint">Real screenshots of the running app — not mockups. Tap any screen to zoom.</p>
+    <div class="panel">
+      <span class="label-sm">For judges — start here</span>
+      <h2 class="sec">Sign in as Ayesha — she runs a committee</h2>
+      <p class="sec-lede" style="margin-bottom:0">
+        A real running committee: six members, Rs 10,000 per month, five months of history and a full
+        audit trail — with one member late this month, so the alerts, the red ledger cell and the
+        WhatsApp reminder all have something to show. Nothing to set up.
+      </p>
 
-    <div class="gal-scroll" id="gal">
+      <div class="creds">
+        <div class="cred">
+          <div>
+            <div class="k">Phone number</div>
+            <div class="v" id="ph">03211234567</div>
+          </div>
+          <button class="copy" data-copy="03211234567">Copy</button>
+        </div>
+        <div class="cred">
+          <div>
+            <div class="k">Password</div>
+            <div class="v" id="pw">baari12345</div>
+          </div>
+          <button class="copy" data-copy="baari12345">Copy</button>
+        </div>
+      </div>
+
+      <p class="note">
+        <strong>The app opens in Urdu</strong> — it is built for people who read Urdu more comfortably
+        than English. Select <strong>EN</strong> at the top right of the login screen to switch.
+        You may also register with any Pakistani number (<code>03XXXXXXXXX</code>); there is no OTP step.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ---------------- GALLERY ---------------- -->
+<section id="screens">
+  <div class="wrap">
+    <div class="eyebrow t">See it working</div>
+    <h2 class="sec">Every screen, from login to the score</h2>
+    <p class="sec-lede">Screenshots of the running application — not mockups. Select any screen to enlarge.</p>
+
+    <div class="gal-scroll">
       <div class="gal-item">
         <div class="gal-frame"><img src="shots/01-login-urdu.png" alt="Login screen in Urdu" loading="lazy"></div>
-        <div class="gal-cap">1 · Login<span>Urdu by default, phone + password</span></div>
+        <div class="gal-cap"><span class="idx">01</span> · Login<span>Urdu by default, phone and password</span></div>
       </div>
       <div class="gal-item">
         <div class="gal-frame"><img src="shots/04-dashboard.png" alt="Dashboard" loading="lazy"></div>
-        <div class="gal-cap">2 · Dashboard<span>What's due, total saved, live score</span></div>
+        <div class="gal-cap"><span class="idx">02</span> · Dashboard<span>What is due, total saved, live score</span></div>
       </div>
       <div class="gal-item">
         <div class="gal-frame"><img src="shots/05-committee-ledger.png" alt="Ledger grid" loading="lazy"></div>
-        <div class="gal-cap">3 · The ledger<span>Members × months, colour-coded</span></div>
+        <div class="gal-cap"><span class="idx">03</span> · The ledger<span>Members by months, colour-coded</span></div>
       </div>
       <div class="gal-item">
         <div class="gal-frame"><img src="shots/06-committee-members.png" alt="Members and WhatsApp reminder" loading="lazy"></div>
-        <div class="gal-cap">4 · Members<span>One-tap WhatsApp reminder</span></div>
+        <div class="gal-cap"><span class="idx">04</span> · Members<span>One-tap WhatsApp reminder</span></div>
       </div>
       <div class="gal-item">
         <div class="gal-frame"><img src="shots/07-committee-history.png" alt="Audit trail" loading="lazy"></div>
-        <div class="gal-cap">5 · History<span>Append-only audit trail</span></div>
+        <div class="gal-cap"><span class="idx">05</span> · History<span>Append-only audit trail</span></div>
       </div>
       <div class="gal-item">
         <div class="gal-frame"><img src="shots/08-score.png" alt="Hisaab Score" loading="lazy"></div>
-        <div class="gal-cap">6 · The score<span>100 — Excellent, computed in Postgres</span></div>
+        <div class="gal-cap"><span class="idx">06</span> · The score<span>100 — Excellent, computed in Postgres</span></div>
       </div>
       <div class="gal-item">
         <div class="gal-frame"><img src="shots/09-profile.png" alt="Profile screen" loading="lazy"></div>
-        <div class="gal-cap">7 · Profile<span>Language toggle, logout</span></div>
+        <div class="gal-cap"><span class="idx">07</span> · Profile<span>Language toggle, sign out</span></div>
       </div>
+    </div>
+
+    <div class="key">
+      <i class="k-ok">Confirmed by the organiser</i>
+      <i class="k-claim">Member says they paid</i>
+      <i class="k-late">Overdue</i>
     </div>
   </div>
 </section>
 
 <div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt=""></div>
 
-<!-- ---------------- DEMO SCRIPT ---------------- -->
-<section>
+<!-- ---------------- WALKTHROUGH ---------------- -->
+<section id="walkthrough" class="tint-violet">
   <div class="wrap">
-    <div class="eyebrow">60-second walkthrough</div>
-    <h3 class="sec">What to click, in order</h3>
-    <p class="sec-lede">Each step shows one thing that doesn't exist in a committee today.</p>
+    <div class="eyebrow">Sixty-second walkthrough</div>
+    <h2 class="sec">What to click, in order</h2>
+    <p class="sec-lede">Each step shows one thing that does not exist in a committee today.</p>
 
     <div class="steps">
       <div class="step">
+        <div class="no">01</div>
         <div>
-          <h4>Log in and look at the dashboard</h4>
-          <p>The purple card is what you owe right now. Below it: total contributed, your live score,
-             and every committee you're in with its progress ring.</p>
+          <h3>Log in and review the dashboard</h3>
+          <p>The lead card is what you owe right now. Below it: total contributed, your live score,
+             and every committee you belong to with its progress ring.</p>
         </div>
       </div>
       <div class="step">
+        <div class="no">02</div>
         <div>
-          <h4>Open the committee → <strong>Ledger</strong> tab</h4>
+          <h3>Open the committee, then the <strong>Ledger</strong> tab</h3>
           <p>Members down the side, months across the top. Green is confirmed, amber means the member
              says they paid, red is overdue. The crown marks whose turn it is to take the pot.</p>
-          <span class="say">This is the notebook every organiser already keeps — except this one can't be argued with.</span>
+          <span class="say">This is the notebook every organiser already keeps — except this one cannot be argued with.</span>
         </div>
       </div>
       <div class="step">
+        <div class="no">03</div>
         <div>
-          <h4>Tap any cell → confirm a payment</h4>
-          <p>A member claims “I have paid”, the organiser confirms the cash arrived. Two separate acts,
+          <h3>Select any cell to confirm a payment</h3>
+          <p>A member claims “I have paid”; the organiser confirms the cash arrived. Two separate acts,
              both recorded with who and when.</p>
         </div>
       </div>
       <div class="step">
+        <div class="no">04</div>
         <div>
-          <h4>Open the <strong>History</strong> tab</h4>
-          <p>Every action ever taken, append-only — it can't be edited or deleted, by anyone.</p>
-          <span class="say">“I already paid this month” is the argument that ends friendships. It's now a database row.</span>
+          <h3>Open the <strong>History</strong> tab</h3>
+          <p>Every action ever taken, append-only — it cannot be edited or deleted, by anyone.</p>
+          <span class="say">“I already paid this month” is the argument that ends friendships. It is now a database row.</span>
         </div>
       </div>
       <div class="step">
+        <div class="no">05</div>
         <div>
-          <h4><strong>Members</strong> tab → tap the green WhatsApp icon</h4>
+          <h3><strong>Members</strong> tab, then the WhatsApp icon</h3>
           <p>WhatsApp opens with the reminder already written, in Urdu. The message is generated from
              the live ledger, so it can never name someone who has already paid.</p>
         </div>
       </div>
       <div class="step">
+        <div class="no">06</div>
         <div>
-          <h4>Finally, the <strong>Score</strong> tab</h4>
+          <h3>Finally, the <strong>Score</strong> tab</h3>
           <p>Every on-time payment builds a repayment record the member owns and a lender can check.</p>
-          <span class="say">Six months of this, and she has a credit file. That's the thing the bank never gave her.</span>
+          <span class="say">Six months of this, and she has a credit file. That is the thing the bank never gave her.</span>
         </div>
       </div>
     </div>
@@ -359,102 +505,152 @@
 </section>
 
 <!-- ---------------- PROBLEM ---------------- -->
-<section style="padding-top:0">
+<section>
   <div class="wrap">
-    <div class="statband">
-      <div class="stat"><div class="n">115 million</div><div class="l">Pakistani adults with no bank account — the 3rd largest unbanked population on earth</div></div>
-      <div class="stat"><div class="n">&gt;50%</div><div class="l">of them are women</div></div>
-      <div class="stat"><div class="n">Zero</div><div class="l">credit history built by years of flawless committee payments</div></div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="eyebrow">The problem</div>
-    <h3 class="sec">They save with total discipline. It just doesn't count.</h3>
+    <div class="eyebrow r">The problem</div>
+    <h2 class="sec">They save with total discipline. It simply does not count.</h2>
     <p class="sec-lede">
       Formal credit is closed to them for one reason: no repayment history. No account, no salary slip,
       no credit file. Yet the same people pay into a committee every month, for years, without fail —
-      and that record lives in a WhatsApp group, a notebook, and one person's memory. So three things break:
+      and that record lives in a WhatsApp group, a notebook, and one person's memory. So three things break.
     </p>
     <div class="grid">
-      <div class="card"><span class="ic">💔</span><h4>Disputes have no evidence</h4><p>“I already paid this month” can't be settled, and it ends friendships.</p></div>
-      <div class="card"><span class="ic">🚪</span><h4>Organisers can vanish with a pot</h4><p>There's no audit trail to point at afterwards.</p></div>
-      <div class="card"><span class="ic">🏦</span><h4>Perfect repayment counts for nothing</h4><p>Years of proven discipline, and the bank still says no.</p></div>
+      <div class="card c-rose">
+        <span class="num">01</span>
+        <h3>Disputes have no evidence</h3>
+        <p>“I already paid this month” cannot be settled, and it ends friendships.</p>
+      </div>
+      <div class="card c-amber">
+        <span class="num">02</span>
+        <h3>Organisers can vanish with a pot</h3>
+        <p>There is no audit trail to point at afterwards.</p>
+      </div>
+      <div class="card c-indigo">
+        <span class="num">03</span>
+        <h3>Perfect repayment counts for nothing</h3>
+        <p>Years of proven discipline, and the bank still says no.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ---------------- FEATURES ---------------- -->
-<section style="padding-top:0">
+<section class="tint-indigo">
   <div class="wrap">
-    <div class="eyebrow">What's built</div>
-    <h3 class="sec">A working product, not a mockup</h3>
+    <div class="eyebrow i">What is built</div>
+    <h2 class="sec">A working product, not a mockup</h2>
     <div class="grid">
-      <div class="card"><span class="ic">📊</span><h4>The ledger</h4><p>Members × months grid. Two-step payment: the member claims, the organiser confirms.</p></div>
-      <div class="card"><span class="ic">💬</span><h4>WhatsApp reminders</h4><p>One tap per unpaid member, or one group message. No Meta Business API, no per-message cost.</p></div>
-      <div class="card"><span class="ic">⭐</span><h4>The Hisaab Score</h4><p>Computed in Postgres, not the app. On-time is measured from when the <em>member</em> paid — never punished for a slow organiser.</p></div>
-      <div class="card"><span class="ic">👻</span><h4>Members without the app</h4><p>The organiser adds everyone by name and phone on day one. When a member installs Hisaab later, their whole history is already waiting.</p></div>
-      <div class="card"><span class="ic">📜</span><h4>Append-only audit trail</h4><p>Every action recorded with who and when. Never editable, never deletable.</p></div>
-      <div class="card"><span class="ic">🌐</span><h4>Urdu first</h4><p>Full Urdu and English with correct right-to-left layout and Nastaliq type. Urdu is the default.</p></div>
+      <div class="card c-violet">
+        <span class="num">01</span>
+        <h3>The ledger</h3>
+        <p>A members-by-months grid. Payment is two-step: the member claims, the organiser confirms.</p>
+      </div>
+      <div class="card c-green">
+        <span class="num">02</span>
+        <h3>WhatsApp reminders</h3>
+        <p>One tap per unpaid member, or a single group message. No Meta Business API, no per-message cost.</p>
+      </div>
+      <div class="card c-amber">
+        <span class="num">03</span>
+        <h3>The Hisaab Score</h3>
+        <p>Computed in Postgres, not in the app. On-time is measured from when the <em>member</em> paid, so no one is punished for a slow organiser.</p>
+      </div>
+      <div class="card c-teal">
+        <span class="num">04</span>
+        <h3>Members without the app</h3>
+        <p>The organiser adds everyone by name and phone on day one. When a member installs Hisaab later, their whole history is already waiting.</p>
+      </div>
+      <div class="card c-indigo">
+        <span class="num">05</span>
+        <h3>Append-only audit trail</h3>
+        <p>Every action recorded with who and when. Never editable, never deletable.</p>
+      </div>
+      <div class="card c-rose">
+        <span class="num">06</span>
+        <h3>Urdu first</h3>
+        <p>Full Urdu and English with correct right-to-left layout and Nastaliq type. Urdu is the default.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ---------------- DOWNLOAD ---------------- -->
-<section id="download" style="padding-top:0">
+<section id="download">
   <div class="wrap">
-    <div class="eyebrow">Install</div>
-    <h3 class="sec">Get it on your phone</h3>
+    <div class="eyebrow a">Install</div>
+    <h2 class="sec">Get it on your phone</h2>
     <div class="dl">
       <div class="dl-row">
         <div>
-          <h4>Hisaab v1.1.0 — Android APK</h4>
-          <p>51 MB · Android 5.0+ · works on every Android phone</p>
+          <h3>Hisaab v1.1.0 — Android APK</h3>
+          <p class="meta">51 MB · Android 5.0 and above · self-signed build</p>
         </div>
-        <a class="btn btn-dl" href="https://github.com/Malikasadjaved/hisaab/releases/download/v1.1.0/Hisaab-v1.1.0.apk">⬇ Download APK</a>
+        <a class="btn btn-solid" href="hisaab.apk" download="Hisaab-release.apk">Download APK</a>
       </div>
-      <div class="warn">
-        <strong>Android will warn you.</strong> Because this is installed directly rather than through the
-        Play Store, tap <strong>“More details” → “Install anyway”</strong>, and allow
-        <em>install from unknown sources</em> if asked. If you installed an earlier build, uninstall it
-        first — the package id changed.
-      </div>
-      <div class="note" style="margin-top:14px">
-        Don't want to install anything? <a href="app/"><strong>Open the app in your browser →</strong></a>
-      </div>
+      <p class="advisory">
+        <strong>Android will show a warning.</strong> Because this is installed directly rather than through the
+        Play Store, select <strong>More details → Install anyway</strong>, and allow
+        <em>installation from unknown sources</em> if prompted. If you installed an earlier build, uninstall it
+        first — the package identifier changed.
+      </p>
+      <p class="note">
+        Prefer not to install anything? <a href="app/">Open the app in your browser →</a>
+      </p>
     </div>
   </div>
 </section>
 
 <!-- ---------------- LIMITS ---------------- -->
-<section style="padding-top:0">
+<section class="rule">
   <div class="wrap">
-    <div class="eyebrow">Honesty</div>
-    <h3 class="sec">What this build does not do</h3>
+    <div class="eyebrow r">Honesty</div>
+    <h2 class="sec">What this build does not do</h2>
     <p class="sec-lede">Stated up front, rather than left for you to find.</p>
     <div class="limits">
-      <div class="limit"><b>Phone numbers are unverified.</b> <span>Supabase phone OTP needs a paid SMS provider, so v1 uses phone-plus-password. Anyone can register any number. Adding OTP is a config change, not a rewrite.</span></div>
-      <div class="limit"><b>No money moves through Hisaab.</b> <span>It records and verifies cash that changes hands offline, exactly as committees work today. Raast/JazzCash integration is a licensing problem, not a coding one.</span></div>
-      <div class="limit"><b>The organiser confirms payments, so collusion is possible.</b> <span>The v2 answer is member-side counter-confirmation — the data model already stores both halves of the handshake.</span></div>
-      <div class="limit"><b>The APK is self-signed.</b> <span>It installs and runs normally; it just isn't distributed through the Play Store.</span></div>
+      <div class="limit">
+        <b>Phone numbers are unverified.</b>
+        <span>Supabase phone OTP requires a paid SMS provider, so v1 uses phone plus password. Anyone can register any number. Adding OTP is a configuration change, not a rewrite.</span>
+      </div>
+      <div class="limit">
+        <b>No money moves through Hisaab.</b>
+        <span>It records and verifies cash that changes hands offline, exactly as committees work today. Raast and JazzCash integration is a licensing problem, not a coding one.</span>
+      </div>
+      <div class="limit">
+        <b>The organiser confirms payments, so collusion is possible.</b>
+        <span>The v2 answer is member-side counter-confirmation — the data model already stores both halves of the handshake.</span>
+      </div>
+      <div class="limit">
+        <b>The APK is self-signed.</b>
+        <span>It installs and runs normally; it is simply not distributed through the Play Store.</span>
+      </div>
     </div>
   </div>
 </section>
 
+<div class="stripe">
+  <i style="background:#5B2BA6"></i><i style="background:#0E7C7B"></i>
+  <i style="background:#2F4B9B"></i><i style="background:#A96A00"></i>
+  <i style="background:#A81E4D"></i><i style="background:#166534"></i>
+</div>
+
 <footer>
   <div class="wrap">
-    <div class="brand" style="margin-bottom:12px">
-      <div class="mark">🌙</div>
-      <div><h1 style="font-size:22px">Hisaab</h1><div class="ur urdu" style="font-size:16px">حساب صاف، رشتے صاف</div></div>
+    <div class="frow">
+      <div>
+        <div class="name">Hisaab</div>
+        <div class="ur urdu">حساب صاف، رشتے صاف</div>
+        <p>Built for Pakistan @79, the Independence Day hackathon. Flutter and Supabase.</p>
+      </div>
+      <div class="flinks">
+        <a href="app/">Live app</a>
+        <a href="#credentials">Demo credentials</a>
+        <a href="https://github.com/Malikasadjaved/hisaab">GitHub repository</a>
+        <a href="https://github.com/Malikasadjaved/hisaab/releases/download/v1.1.0/Hisaab-v1.1.0.apk">Download APK</a>
+      </div>
     </div>
-    <p>Built for Pakistan @79 — Independence Day hackathon. Flutter + Supabase.</p>
-    <div class="flinks">
-      <a href="app/">Live app</a>
-      <a href="https://github.com/Malikasadjaved/hisaab">GitHub</a>
-      <a href="https://github.com/Malikasadjaved/hisaab/releases/download/v1.1.0/Hisaab-v1.1.0.apk">Download APK</a>
-      <a href="#judges">Demo credentials</a>
+    <div class="colophon">
+      <span>Hisaab — a ledger for the Pakistani committee.</span>
+      <span>Version 1.1.0</span>
     </div>
   </div>
 </footer>
@@ -479,7 +675,7 @@
       var v = b.getAttribute('data-copy');
       var done = function(){
         var old = b.textContent;
-        b.textContent = '✓ Copied'; b.classList.add('done');
+        b.textContent = 'Copied'; b.classList.add('done');
         setTimeout(function(){ b.textContent = old; b.classList.remove('done'); }, 1600);
       };
       if (navigator.clipboard && window.isSecureContext) {

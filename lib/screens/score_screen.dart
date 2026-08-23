@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../data/hisaab_repository.dart';
 import '../l10n/strings.dart';
@@ -87,6 +87,70 @@ class _ScoreScreenState extends State<ScoreScreen> {
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 100),
             children: [
               Text(t('baari_score'), style: AppText.h2()),
+              const SizedBox(height: 16),
+              // 3D Trust Score Shield Banner
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFFEDE4FB), Color(0xFFFAF8FF)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: AppColors.divider),
+                ),
+                child: Row(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: Image.asset(
+                        'assets/images/score_shield.jpg',
+                        height: 70,
+                        width: 70,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) =>
+                            const Icon(
+                          Icons.verified_rounded,
+                          size: 40,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: colour.withValues(alpha: .15),
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Text(
+                                  _bandLabel(s.band),
+                                  style: AppText.tiny(colour),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            Lang.isUrdu.value
+                                ? 'آپ کا مصدقہ کریڈٹ ریکارڈ'
+                                : 'Verified Credit Trust Score',
+                            style: AppText.bodyMed(AppColors.secondary),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               const SizedBox(height: 20),
               Center(child: _dial(s, colour)),
               const SizedBox(height: 24),

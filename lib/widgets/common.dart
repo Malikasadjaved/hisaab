@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../l10n/strings.dart';
 import '../services/format.dart';
@@ -180,43 +180,80 @@ class Avatar extends StatelessWidget {
 class EmptyState extends StatelessWidget {
   const EmptyState({
     super.key,
-    required this.icon,
+    this.icon = Icons.groups_2_outlined,
     required this.title,
     required this.body,
     this.action,
+    this.imagePath = 'assets/images/empty_state.jpg',
   });
 
   final IconData icon;
   final String title;
   final String body;
   final Widget? action;
+  final String? imagePath;
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 40),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              height: 78,
-              width: 78,
-              decoration: const BoxDecoration(
-                color: AppColors.primarySoft,
-                shape: BoxShape.circle,
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+        child: Container(
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: AppColors.divider),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.primary.withValues(alpha: .04),
+                blurRadius: 16,
+                offset: const Offset(0, 6),
               ),
-              child: Icon(icon, size: 34, color: AppColors.primary),
-            ),
-            const SizedBox(height: 18),
-            Text(title, style: AppText.h3(), textAlign: TextAlign.center),
-            const SizedBox(height: 8),
-            Text(body, style: AppText.body(), textAlign: TextAlign.center),
-            if (action != null) ...[
-              const SizedBox(height: 22),
-              action!,
             ],
-          ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (imagePath != null)
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
+                  child: Image.asset(
+                    imagePath!,
+                    height: 120,
+                    width: 120,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      height: 78,
+                      width: 78,
+                      decoration: const BoxDecoration(
+                        color: AppColors.primarySoft,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(icon, size: 34, color: AppColors.primary),
+                    ),
+                  ),
+                )
+              else
+                Container(
+                  height: 78,
+                  width: 78,
+                  decoration: const BoxDecoration(
+                    color: AppColors.primarySoft,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, size: 34, color: AppColors.primary),
+                ),
+              const SizedBox(height: 16),
+              Text(title, style: AppText.h3(), textAlign: TextAlign.center),
+              const SizedBox(height: 6),
+              Text(body, style: AppText.body(), textAlign: TextAlign.center),
+              if (action != null) ...[
+                const SizedBox(height: 20),
+                action!,
+              ],
+            ],
+          ),
         ),
       ),
     );

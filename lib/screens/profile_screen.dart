@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../data/hisaab_repository.dart';
 import '../l10n/strings.dart';
@@ -33,20 +33,49 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Text(t('profile'), style: AppText.h2()),
           const SizedBox(height: 20),
           Container(
-            padding: const EdgeInsets.all(18),
-            decoration: AppTheme.card(),
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [Color(0xFFEDE4FB), Color(0xFFFAF8FF)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(color: AppColors.divider),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.primary.withValues(alpha: .04),
+                  blurRadius: 16,
+                  offset: const Offset(0, 6),
+                ),
+              ],
+            ),
             child: Row(
               children: [
-                Avatar(p.name, size: 58),
-                const SizedBox(width: 14),
+                Avatar(p.name, size: 64),
+                const SizedBox(width: 16),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(p.name,
-                          style: AppText.h3(),
-                          overflow: TextOverflow.ellipsis),
-                      const SizedBox(height: 3),
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              p.name,
+                              style: AppText.h3(),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          const Icon(
+                            Icons.verified_rounded,
+                            size: 18,
+                            color: AppColors.primary,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
                       Text(
                         PhoneUtils.pretty(p.phone),
                         textDirection: TextDirection.ltr,

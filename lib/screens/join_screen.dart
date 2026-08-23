@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../data/hisaab_repository.dart';
@@ -59,19 +59,48 @@ class _JoinScreenState extends State<JoinScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(24, 30, 24, 40),
         children: [
-          Container(
-            height: 78,
-            width: 78,
-            decoration: const BoxDecoration(
-              color: AppColors.primarySoft,
-              shape: BoxShape.circle,
+          // 3D Join Code Illustration
+          Center(
+            child: Container(
+              height: 130,
+              width: 130,
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: AppColors.divider),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.primary.withValues(alpha: .06),
+                    blurRadius: 16,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(24),
+                child: Image.asset(
+                  'assets/images/join_code.jpg',
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) => Container(
+                    color: AppColors.primarySoft,
+                    child: const Icon(Icons.tag_rounded,
+                        size: 40, color: AppColors.primary),
+                  ),
+                ),
+              ),
             ),
-            child: const Icon(Icons.tag_rounded,
-                size: 34, color: AppColors.primary),
-          ).centered(),
+          ),
           const SizedBox(height: 20),
           Text(t('enter_code'),
-              textAlign: TextAlign.center, style: AppText.h3()),
+              textAlign: TextAlign.center, style: AppText.h2()),
+          const SizedBox(height: 6),
+          Text(
+            Lang.isUrdu.value
+                ? 'کمیٹی ایڈمن کا دیا ہوا 6 ہندسوں کا کوڈ درج کریں'
+                : 'Enter the 6-character code shared by your organizer',
+            textAlign: TextAlign.center,
+            style: AppText.small(),
+          ),
           const SizedBox(height: 22),
           TextField(
             controller: _code,
@@ -109,8 +138,4 @@ class _JoinScreenState extends State<JoinScreen> {
       ),
     );
   }
-}
-
-extension on Widget {
-  Widget centered() => Align(alignment: Alignment.center, child: this);
 }

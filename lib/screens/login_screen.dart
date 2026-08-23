@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../data/hisaab_repository.dart';
@@ -84,19 +84,126 @@ class _LoginScreenState extends State<LoginScreen> {
                     alignment: AlignmentDirectional.centerEnd,
                     child: LanguageToggle(onChanged: () => setState(() {})),
                   ),
-                  const SizedBox(height: 8),
-                  const HisaabWordmark(),
-                  const SizedBox(height: 28),
-                  Text(
-                    _isSignup ? t('signup') : t('login'),
-                    style: AppText.h1(),
+                  const SizedBox(height: 12),
+                  // 3D Welcome Hero Mascot Banner
+                  Container(
+                    height: 160,
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFFEDE4FB), Color(0xFFF9F6FE)],
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                      ),
+                      borderRadius: BorderRadius.circular(24),
+                      border: Border.all(color: AppColors.divider),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(24),
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Positioned(
+                            top: -20,
+                            right: -20,
+                            child: Container(
+                              height: 100,
+                              width: 100,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: AppColors.primary.withValues(alpha: .06),
+                              ),
+                            ),
+                          ),
+                          Image.asset(
+                            'assets/images/welcome_hero.jpg',
+                            height: 150,
+                            fit: BoxFit.contain,
+                            errorBuilder: (context, error, stackTrace) =>
+                                const HisaabWordmark(),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 20),
+                  // Segmented Switcher
+                  Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: AppColors.divider),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: () => setState(() {
+                              _isSignup = false;
+                              _error = null;
+                            }),
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              padding: const EdgeInsets.symmetric(vertical: 10),
+                              decoration: BoxDecoration(
+                                color: !_isSignup
+                                    ? AppColors.primary
+                                    : Colors.transparent,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              alignment: Alignment.center,
+                              child: Text(
+                                t('login'),
+                                style: AppText.mulish(
+                                  14,
+                                  FontWeight.w700,
+                                  color: !_isSignup
+                                      ? AppColors.white
+                                      : AppColors.text,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: () => setState(() {
+                              _isSignup = true;
+                              _error = null;
+                            }),
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              padding: const EdgeInsets.symmetric(vertical: 10),
+                              decoration: BoxDecoration(
+                                color: _isSignup
+                                    ? AppColors.primary
+                                    : Colors.transparent,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              alignment: Alignment.center,
+                              child: Text(
+                                t('signup'),
+                                style: AppText.mulish(
+                                  14,
+                                  FontWeight.w700,
+                                  color: _isSignup
+                                      ? AppColors.white
+                                      : AppColors.text,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 20),
                   Text(
                     _isSignup ? t('signup_welcome') : t('login_welcome'),
                     style: AppText.body(),
+                    textAlign: TextAlign.center,
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 20),
 
                   if (_isSignup) ...[
                     _field(

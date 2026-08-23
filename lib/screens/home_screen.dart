@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../data/hisaab_repository.dart';
 import '../l10n/strings.dart';
@@ -7,6 +7,7 @@ import '../services/format.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import 'committee_screen.dart';
+import 'create_screen.dart';
 import 'join_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -81,8 +82,12 @@ class _HomeScreenState extends State<HomeScreen> {
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 100),
               children: [
                 _header(),
-                const SizedBox(height: 20),
+                const SizedBox(height: 16),
+                _heroBanner(),
+                const SizedBox(height: 16),
                 _dueCard(d, due, dueTotal),
+                const SizedBox(height: 14),
+                _quickActions(),
                 const SizedBox(height: 16),
                 _statsRow(d),
                 if (overdue.isNotEmpty) ...[
@@ -131,6 +136,151 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         Avatar(widget.profile.name, size: 46),
       ],
+    );
+  }
+
+  Widget _heroBanner() {
+    final urdu = Lang.isUrdu.value;
+    return Container(
+      height: 135,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withValues(alpha: .15),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset(
+              'assets/images/committee_banner.jpg',
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => Container(
+                decoration: AppTheme.gradientCard(),
+              ),
+            ),
+            Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    AppColors.primary.withValues(alpha: .85),
+                    AppColors.primary.withValues(alpha: .35),
+                  ],
+                  begin: urdu ? Alignment.centerRight : Alignment.centerLeft,
+                  end: urdu ? Alignment.centerLeft : Alignment.centerRight,
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: AppColors.support,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      urdu ? 'محفوظ ڈیجیٹل کمیٹی' : 'Safe Digital ROSCA',
+                      style: AppText.tiny(AppColors.secondary),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    urdu ? 'اپنی کمیٹی کا مکمل حساب' : 'Transparent & On-Record',
+                    style: AppText.mulish(16, FontWeight.w700,
+                        color: AppColors.white),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    urdu
+                        ? 'ہر مہینے کی قسط اور باری کا پکا ثبوت'
+                        : 'Track payouts, dues & build your score',
+                    style: AppText.mulish(11, FontWeight.w500,
+                        color: AppColors.white.withValues(alpha: .9)),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _quickActions() {
+    return Row(
+      children: [
+        Expanded(
+          child: _actionTile(
+            icon: Icons.add_circle_outline_rounded,
+            label: t('create_committee'),
+            color: const Color(0xFF7C3AED),
+            onTap: _openCreate,
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: _actionTile(
+            icon: Icons.tag_rounded,
+            label: t('join_committee'),
+            color: const Color(0xFF2563EB),
+            onTap: _openJoin,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _actionTile({
+    required IconData icon,
+    required String label,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.divider),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: .12),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, size: 16, color: color),
+            ),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                label,
+                style: AppText.mulish(12, FontWeight.w700,
+                    color: AppColors.secondary),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -370,6 +520,15 @@ class _HomeScreenState extends State<HomeScreen> {
     final joined = await Navigator.of(context)
         .push<bool>(MaterialPageRoute(builder: (_) => const JoinScreen()));
     if (joined == true) {
+      _reload();
+      widget.onChanged();
+    }
+  }
+
+  Future<void> _openCreate() async {
+    final created = await Navigator.of(context)
+        .push<bool>(MaterialPageRoute(builder: (_) => const CreateScreen()));
+    if (created == true) {
       _reload();
       widget.onChanged();
     }
